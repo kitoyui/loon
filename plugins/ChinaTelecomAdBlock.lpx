@@ -1,0 +1,23 @@
+#!name = 中国电信去广告
+#!desc = 去除中国电信 App 开屏广告、欢迎动画和广告域名。规则参考 fmz200/wool_scripts 去广告合集。
+#!author = 蓝莓
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cd/8b/a7/cd8ba720-a9b2-6d93-668d-6cf2b111372d/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!loon_version = 3.5.1(988)
+#!date = 2026-12-31
+#!tag = 去广告,中国电信
+#!type = normal
+
+[Rule]
+DOMAIN, ad.21cn.com, REJECT
+DOMAIN, ad.k.21cn.com, REJECT
+DOMAIN, admarket.21cn.com, REJECT
+DOMAIN, adshows.21cn.com, REJECT
+IP-CIDR, 122.229.8.47/32, REJECT, no-resolve
+IP-CIDR, 122.229.29.89/32, REJECT, no-resolve
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/cloud\.189\.cn\/include\/splash\//i then reject(404)
+request if ${url} ~= /^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation/i then reject_img(200)
+
+[Mitm]
+hostname = cloud.189.cn, zt-app.go189.cn
