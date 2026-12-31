@@ -1,0 +1,19 @@
+#!name = 春风摩托签到
+#!desc = 春风摩托每日签到、会员任务，积分可兑换实物。每天多次运行防断签（已签到会自动跳过），Cookie 自动捕获保存在本机。
+#!author = Muse
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/3e/a2/e13ea237-d46d-c046-46df-12f36a764e5a/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg
+#!loon_version = 3.5.1(988)
+#!date = 2026-12-31
+#!tag = 签到,春风摩托
+#!type = normal
+
+[Argument]
+cron = input,"5 7,12,20 * * *",tag=签到时间,desc=每天运行时间（Cron 表达式）。默认早中晚各一次防断签，已签到会自动跳过不会重复
+
+[Script]
+response if ${url} ~= /^https:\/\/c\.cfmoto\.com\/jv\/user\/user_info/ then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托【Cookie】", timeout=60, requires_body=true
+cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托签到", timeout=600
+generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托立即签到", timeout=600
+
+[Mitm]
+hostname = c.cfmoto.com
