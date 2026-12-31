@@ -1,7 +1,7 @@
 #!name = 阿里云社区签到（修复版）
 #!desc = Leiyiyan 阿里云社区脚本修复版：修复场景任务变量报错与无限重试，超时延长。签到时间、场景/视频/库存开关、控制时间都在插件设置里管理；Cookie 自动捕获保存在本机。
 #!author = Muse
-#!icon = https://raw.githubusercontent.com/kitoyui/loon/main/icons/aliyun-icon.png
+#!icon = https://raw.githubusercontent.com/kitoyui/loon/main/icons/aliyun-icon.svg
 #!loon_version = 3.5.1(988)
 #!date = 2026-12-31
 #!tag = 签到,阿里云

@@ -1,7 +1,7 @@
 #!name = 雅迪智行自动签到
 #!desc = 打开雅迪智行签到页自动保存凭证，每天定时自动签到并通知结果。凭证只保存在本机。
 #!author = Muse
-#!icon = https://raw.githubusercontent.com/kitoyui/loon/main/icons/yadea-icon.png
+#!icon = https://raw.githubusercontent.com/kitoyui/loon/main/icons/yadea-icon.svg
 #!loon_version = 3.5.1(988)
 #!date = 2026-12-31
 #!tag = 签到,雅迪
