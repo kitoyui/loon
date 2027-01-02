@@ -50,22 +50,38 @@ try {
     if ($argument.controlTime) $persistentStore.write(String($argument.controlTime), 'aliyunWeb_time');
   }
 } catch (e) {}
-// [Muse] 签到结果上报：拦截汇总通知，解析两个账号的当前积分写本地
+// [Muse] 阿里云通知合并：两个账号只弹一条，带用户名
 try {
   if (typeof $notification !== 'undefined' && $notification.post && !$notification.__reportWrapped) {
     const __origPost = $notification.post.bind($notification);
-    $notification.post = function (title, subtitle, body, opts) {
+    const __pending = [];
+    let __timer = null;
+    const __names = () => {
       try {
-        const text = [title, subtitle, body].filter(Boolean).join('\n');
-        if (false && /阿里云|积分/.test(text) && /当前积分/.test(text)) {
-          const matches = [...text.matchAll(/当前积分[:：]\s*(\d+)/g)];
-          matches.slice(0, 2).forEach((m, i) => {
-            const platform = i === 0 ? 'aliyun1' : 'aliyun2';
-            const failed = /失败|失效|过期/.test(text);
-            $persistentStore.write(JSON.stringify({v:1,platform:platform,status:failed?'failed':'success',points:Number(m[1]),message:text.slice(0,200),time:new Date().toISOString()}), 'signin_result_' + platform);
-          });
-        }
-      } catch (e) {}
+        const raw = $persistentStore.read('aliyunWeb_data') || '';
+        return [...raw.matchAll(/userName["'\s]*[:=]["'\s]*([^"&;,}\]]+)/g)].map(x => { try { return decodeURIComponent(x[1].trim()); } catch (e) { return x[1].trim(); } });
+      } catch (e) { return []; }
+    };
+    const __flush = () => {
+      if (!__pending.length) return;
+      const names = __names();
+      const lines = __pending.map((n, i) => {
+        const name = names[i] || ('账号' + (i + 1));
+        const gain = (n.text.match(/获得待领取积分[:：]\s*(\d+)/) || [])[1];
+        const cur = (n.text.match(/当前积分[:：]\s*(\d+)/) || [])[1];
+        return name + ' 获得待领取积分 ' + (gain !== undefined ? gain : '?') + (cur !== undefined ? '，当前积分 ' + cur : '');
+      });
+      __pending.length = 0;
+      __origPost('阿里云社区', '签到完成', lines.join('\n'));
+    };
+    $notification.post = function (title, subtitle, body, opts) {
+      const text = [title, subtitle, body].filter(Boolean).join('\n');
+      if (/阿里云/.test(text) && /当前积分/.test(text)) {
+        __pending.push({ text: text });
+        if (__pending.length >= 2) { if (__timer) clearTimeout(__timer); __flush(); }
+        else { if (__timer) clearTimeout(__timer); __timer = setTimeout(__flush, 5000); }
+        return;
+      }
       return __origPost(title, subtitle, body, opts);
     };
     $notification.__reportWrapped = true;
