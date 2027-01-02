@@ -78,7 +78,10 @@ try {
     console.log = function () {
       try {
         const text = Array.prototype.slice.call(arguments).join(' ');
-        const m = text.match(/账号\s*(\d)[\s\S]*?当前积分[:：]\s*(\d+)/);
+        const start = text.match(/账号\s*(\d)\s*>>/);
+        if (start) console.__currentAccount = Number(start[1]);
+        const pm = text.match(/当前积分[:：]\s*(\d+)/);
+        const m = pm && console.__currentAccount ? [pm[0], String(console.__currentAccount), pm[1]] : null;
         if (m) {
           const platform = Number(m[1]) === 2 ? 'aliyun2' : 'aliyun1';
           let accountName = '';
