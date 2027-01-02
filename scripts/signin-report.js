@@ -40,7 +40,7 @@ function request(method, url, token, body, callback) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify(body),
-    timeout: 45
+    timeout: 30000
   };
   const handler = (error, response, data) => {
     let json = null;
