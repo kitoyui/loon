@@ -12,5 +12,5 @@ githubToken = input,"",tag=GitHub令牌,desc=粘贴只带 gist 权限的 GitHub 
 cron = input,"*/20 * * * *",tag=同步时间,desc=定时同步签到结果的时间（Cron 表达式）
 
 [Script]
-cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/signin-report.js", {${githubToken}}) with tag="签到上报同步", timeout=60
-generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/signin-report.js", {${githubToken}}) with tag="签到上报立即同步", timeout=60
+cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/signin-report.js?v=2", {${githubToken}}) with tag="签到上报同步", timeout=60
+generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/signin-report.js?v=2", {${githubToken}}) with tag="签到上报立即同步", timeout=60
