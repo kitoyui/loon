@@ -59,7 +59,13 @@ function request(method, url, token, body, callback) {
 function main() {
   const token = getToken();
   if (!token) {
-    notify("还没填令牌", "请在「签到上报」插件设置里粘贴 GitHub gist 专用令牌");
+    let debug = "参数类型 " + typeof $argument;
+    if (typeof $argument === "object" && $argument !== null) {
+      debug += "，参数名 " + (Object.keys($argument).join("/") || "无");
+    } else if (typeof $argument === "string") {
+      debug += "，长度 " + $argument.length;
+    }
+    notify("还没填令牌", "请在「签到上报」插件设置里粘贴 GitHub gist 专用令牌（" + debug + "）");
     $done();
     return;
   }
