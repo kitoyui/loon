@@ -57,7 +57,7 @@ try {
     $notification.post = function (title, subtitle, body, opts) {
       try {
         const text = [title, subtitle, body].filter(Boolean).join('\n');
-        if (/阿里云|积分/.test(text) && /当前积分/.test(text)) {
+        if (false && /阿里云|积分/.test(text) && /当前积分/.test(text)) {
           const matches = [...text.matchAll(/当前积分[:：]\s*(\d+)/g)];
           matches.slice(0, 2).forEach((m, i) => {
             const platform = i === 0 ? 'aliyun1' : 'aliyun2';
@@ -78,10 +78,11 @@ try {
     console.log = function () {
       try {
         const text = Array.prototype.slice.call(arguments).join(' ');
+        if (/系统通知/.test(text)) console.__inNotify = true;
         const start = text.match(/账号\s*(\d)\s*>>/);
         if (start) console.__currentAccount = Number(start[1]);
         const pm = text.match(/当前积分[:：]\s*(\d+)/);
-        const m = pm && console.__currentAccount ? [pm[0], String(console.__currentAccount), pm[1]] : null;
+        const m = pm && console.__currentAccount && !console.__inNotify ? [pm[0], String(console.__currentAccount), pm[1]] : null;
         if (m) {
           const platform = Number(m[1]) === 2 ? 'aliyun2' : 'aliyun1';
           let accountName = '';
