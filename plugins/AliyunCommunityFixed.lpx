@@ -12,7 +12,7 @@ cron = input,"0 11,13 * * *",tag=签到时间,desc=每天运行时间（Cron 表
 scene = switch,true,tag=场景任务,desc=开启后做场景任务拿积分
 video = switch,true,tag=视频任务,desc=开启后看视频拿积分（按视频真实时长播放，耗时较长）
 stock = switch,false,tag=库存查询,desc=开启后查询积分商城库存
-controlTime = input,"23",tag=控制时间,desc=几点后只收积分不做任务（1-23 的整数，原 BoxJs 设置为 23）
+controlTime = input,"23",tag=控制时间,desc=几点后只收积分不做任务（1-23 的整数）
 
 [Script]
 response if ${url} ~= /^https?:\/\/developer\.aliyun\.com\/developer\/api\/my\/user\/getUser/i then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区【Cookie】修复版", timeout=60, requires_body=true
