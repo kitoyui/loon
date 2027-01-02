@@ -11,9 +11,9 @@
 cron = input,"5 7,12,20 * * *",tag=签到时间,desc=每天运行时间（Cron 表达式）。默认早中晚各一次防断签，已签到会自动跳过不会重复
 
 [Script]
-response if ${url} ~= /^https:\/\/c\.cfmoto\.com\/jv\/user\/user_info/ then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托【Cookie】", timeout=60, requires_body=true
-cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托签到", timeout=600
-generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js") with tag="春风摩托立即签到", timeout=600
+response if ${url} ~= /^https:\/\/c\.cfmoto\.com\/jv\/user\/user_info/ then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js?v=2") with tag="春风摩托【Cookie】", timeout=60, requires_body=true
+cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js?v=2") with tag="春风摩托签到", timeout=600
+generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/cfmoto_fixed.js?v=2") with tag="春风摩托立即签到", timeout=600
 
 [Mitm]
 hostname = c.cfmoto.com

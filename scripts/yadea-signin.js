@@ -159,16 +159,27 @@ function requestApi(auth, method, path, timestampOffset, callback) {
   else $httpClient.get(options, handler);
 }
 
+function writeResult(status, points, streak, message) {
+  try {
+    const r = { v: 1, platform: "yadea", status: status, message: String(message || "").slice(0, 200), time: new Date().toISOString() };
+    if (points !== undefined && points !== null && !isNaN(Number(points))) r.points = Number(points);
+    if (streak !== undefined && streak !== null && !isNaN(Number(streak))) r.streak = Number(streak);
+    $persistentStore.write(JSON.stringify(r), "signin_result_yadea");
+  } catch (e) {}
+}
+
 function signin() {
   let auth = null;
   try { auth = JSON.parse($persistentStore.read(STORE_KEY) || "null"); } catch (e) {}
   if (!auth || !auth.token) {
+    writeResult("failed", null, null, "还没有凭证，请打开雅迪智行进一次签到页");
     $notification.post("雅迪智行自动签到", "还没有凭证", "请先打开雅迪智行 App 进入每日签到页一次，插件会自动保存凭证");
     return $done();
   }
   const attempt = function (offset, retried) {
     requestApi(auth, "GET", SIGN_PATH, offset, function (err, result) {
       if (err) {
+        writeResult("failed", null, null, err);
         $notification.post("雅迪智行自动签到", "签到失败", err);
         return $done();
       }
@@ -177,9 +188,10 @@ function signin() {
         return attempt(Number(result.timestamp) - Date.now(), true);
       }
       const ok = String(result.code) === "000000" && result.success;
-      const finish = function (extra) {
+      const finish = function (extra, points, streak) {
         const content = (result.msg || (ok ? "请求成功" : "未知结果")) + (extra ? "，" + extra : "");
         console.log("雅迪签到结果：" + content);
+        writeResult(ok ? "success" : (/已签|重复/.test(content) ? "already" : "failed"), points, streak, content);
         $notification.post(
           "雅迪智行自动签到",
           ok ? "签到成功" : "签到结果",
@@ -194,7 +206,7 @@ function signin() {
           if (info.data.integral !== undefined) extra = "当前积分 " + info.data.integral;
           if (info.data.signinDay !== undefined) extra += (extra ? "，" : "") + "已连续签到 " + info.data.signinDay + " 天";
         }
-        finish(extra);
+        finish(extra, info && info.data ? info.data.integral : null, info && info.data ? info.data.signinDay : null);
       });
     });
   };

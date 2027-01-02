@@ -11,9 +11,9 @@
 cron = input,"5 8 * * *",tag=签到时间,desc=每天自动签到的时间（Cron 表达式）
 
 [Script]
-request if ${url} ~= /^https:\/\/tspapph5\.yadeaiot\.com\.cn\/prod-wg\// then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js", "capture") with tag="雅迪签到凭证捕获", timeout=10
-cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js", "signin") with tag="雅迪智行自动签到", timeout=60
-generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js", "signin") with tag="雅迪智行立即签到", timeout=60
+request if ${url} ~= /^https:\/\/tspapph5\.yadeaiot\.com\.cn\/prod-wg\// then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js?v=2", "capture") with tag="雅迪签到凭证捕获", timeout=10
+cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js?v=2", "signin") with tag="雅迪智行自动签到", timeout=60
+generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/yadea-signin.js?v=2", "signin") with tag="雅迪智行立即签到", timeout=60
 
 [Mitm]
 hostname = tspapph5.yadeaiot.com.cn

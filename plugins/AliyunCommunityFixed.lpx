@@ -15,9 +15,9 @@ stock = switch,false,tag=库存查询,desc=开启后查询积分商城库存
 controlTime = input,"23",tag=控制时间,desc=几点后只收积分不做任务（1-23 的整数）
 
 [Script]
-response if ${url} ~= /^https?:\/\/developer\.aliyun\.com\/developer\/api\/my\/user\/getUser/i then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区【Cookie】修复版", timeout=60, requires_body=true
-cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区（修复版）", timeout=1800
-generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区立即运行（修复版）", timeout=1800
+response if ${url} ~= /^https?:\/\/developer\.aliyun\.com\/developer\/api\/my\/user\/getUser/i then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js?v=2", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区【Cookie】修复版", timeout=60, requires_body=true
+cron ${cron} then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js?v=2", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区（修复版）", timeout=1800
+generic then script("https://raw.githubusercontent.com/kitoyui/loon/main/scripts/aliyun_web_fixed_v2.js?v=2", {${scene}, ${video}, ${stock}, ${controlTime}}) with tag="阿里云社区立即运行（修复版）", timeout=1800
 
 [Mitm]
 hostname = developer.aliyun.com

@@ -114,9 +114,11 @@ async function main() {
         const overdue = parseFloat(infoAfter?.overdueIntegral) || 0;
         const overdueStr = overdue > 0 ? `,月底过期:${overdue}分` : '';
         DoubleLog(`「${user.userName}」当前积分:${integralTotal}分${overdueStr},累计签到:${count}天`);
+        try { $persistentStore.write(JSON.stringify({v:1,platform:"cfmoto",status:gained>0?"success":"already",points:integralTotal,streak:count,message:`当前积分 ${integralTotal}，累计签到 ${count} 天`,time:new Date().toISOString()}), "signin_result_cfmoto"); } catch(e) {}
       } else {
         //将ck过期消息存入汇总消息数组
         $.notifyMsg.push(`「${user.userName || user.index}」CK已失效`)
+        try { $persistentStore.write(JSON.stringify({v:1,platform:"cfmoto",status:"failed",message:"CK已失效，请打开春风摩托 App 刷新",time:new Date().toISOString()}), "signin_result_cfmoto"); } catch(e) {}
       }
       //账号间用空行分隔，通知内容统一汇总
       $.notifyMsg.push(``);
