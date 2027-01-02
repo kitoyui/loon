@@ -81,7 +81,15 @@ try {
         const m = text.match(/账号\s*(\d)[\s\S]*?当前积分[:：]\s*(\d+)/);
         if (m) {
           const platform = Number(m[1]) === 2 ? 'aliyun2' : 'aliyun1';
-          $persistentStore.write(JSON.stringify({v:1,platform:platform,status:'success',points:Number(m[2]),message:text.slice(0,200),time:new Date().toISOString()}), 'signin_result_' + platform);
+          let accountName = '';
+          try {
+            const raw = $persistentStore.read('aliyunWeb_data') || '';
+            const names = [...raw.matchAll(/userName["'\s]*[:=]["'\s]*([^"&;,}\]]+)/g)].map(x => { try { return decodeURIComponent(x[1].trim()); } catch (e) { return x[1].trim(); } });
+            accountName = names[Number(m[1]) - 1] || '';
+          } catch (e) {}
+          const label = '阿里云账号' + m[1] + (accountName ? '（' + accountName + '）' : '') + ' 当前积分: ' + m[2];
+          __origLog('[签到上报] ' + label);
+          $persistentStore.write(JSON.stringify({v:1,platform:platform,status:'success',points:Number(m[2]),message:label,time:new Date().toISOString()}), 'signin_result_' + platform);
         }
       } catch (e) {}
       return __origLog.apply(null, arguments);

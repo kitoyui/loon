@@ -92,6 +92,7 @@ function main() {
       files: files
     }, (error, status, json) => {
       if (!error && (status === 200 || status === 201) && json && json.id) {
+        console.log("签到上报通道已建好，Gist " + json.id);
         $persistentStore.write(json.id, GIST_ID_KEY);
         notify("上报通道已建好", "Gist 编号：" + json.id + "，把这个编号告诉蓝莓");
       } else {
@@ -108,6 +109,7 @@ function main() {
   request("PATCH", "https://api.github.com/gists/" + gistId, token, { files: files },
     (error, status, json) => {
       if (!error && status === 200) {
+        console.log("签到上报同步成功，Gist " + gistId + "，平台：" + (Object.keys(reports).join(",") || "暂无"));
         if (!$persistentStore.read("signin_report_id_notified")) {
           $persistentStore.write("1", "signin_report_id_notified");
           notify("上报通道已建好", "Gist 编号：" + gistId + "，把这个编号告诉蓝莓");
@@ -116,6 +118,7 @@ function main() {
         create();
         return;
       } else {
+        console.log("签到上报同步失败，状态 " + status + (error ? "，" + error : ""));
         notify("上报同步失败", "状态 " + status + (error ? "，" + error : "") + "，下次定时会自动重试，签到不受影响");
       }
       $done();
