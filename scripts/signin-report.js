@@ -108,7 +108,10 @@ function main() {
   request("PATCH", "https://api.github.com/gists/" + gistId, token, { files: files },
     (error, status, json) => {
       if (!error && status === 200) {
-        // 同步成功不打扰主人
+        if (!$persistentStore.read("signin_report_id_notified")) {
+          $persistentStore.write("1", "signin_report_id_notified");
+          notify("上报通道已建好", "Gist 编号：" + gistId + "，把这个编号告诉蓝莓");
+        }
       } else if (status === 404) {
         create();
         return;
